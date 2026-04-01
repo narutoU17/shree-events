@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Events | Turning Moments Into Unforgettable Experiences</title>
+<meta name="description" content="Premium event management in India. Weddings, corporate events, birthdays & private parties. End-to-end planning with elegance. Get a free quote today.">
+<meta name="keywords" content="event planner India, wedding planner India, wedding management, corporate event planner, birthday party planner">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+============================================================ */
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-pale: #F5EDD5;
+  --maroon: #7A1F2E;
+  --maroon-deep: #4D1320;
+  --cream: #FAF7F2;
+  --white: #FFFFFF;
+  --charcoal: #1C1C1C;
+  --text-mid: #4A4A4A;
+  --text-light: #8A7F72;
+  --border: rgba(201,168,76,0.25);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ============================================================
+   UTILITY
+============================================================ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.section-pad { padding: 100px 0; }
+.section-pad-sm { padding: 60px 0; }
+.text-gold { color: var(--gold); }
+.text-maroon { color: var(--maroon); }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--charcoal);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--maroon);
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text-mid);
+  max-width: 560px;
+  margin-top: 1rem;
+}
+
+/* Ornament divider */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.ornament::before, .ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.ornament-diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.35s var(--ease-out);
+  border: 1.5px solid transparent;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--charcoal);
+  border-color: var(--gold);
+}
+.btn-primary:hover {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(122,31,46,0.25);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255,255,255,0.6);
+}
+.btn-outline:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: var(--white);
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: var(--charcoal);
+  border-color: var(--gold);
+}
+.btn-outline-dark:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+}
+
+.btn-arrow::after {
+  content: '→';
+  font-style: normal;
+  transition: transform 0.3s var(--ease-out);
+}
+.btn-arrow:hover::after { transform: translateX(4px); }
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.25rem 0;
+  transition: all 0.4s var(--ease-out);
+}
+.nav.scrolled {
+  background: rgba(28,20,14,0.96);
+  backdrop-filter: blur(20px);
+  padding: 0.85rem 0;
+  box-shadow: 0 1px 0 rgba(201,168,76,0.2);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s var(--ease-out);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--charcoal) !important;
+  padding: 0.55rem 1.4rem;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  font-weight: 600 !important;
+  transition: all 0.3s var(--ease-out) !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover {
+  background: var(--white) !important;
+  color: var(--maroon) !important;
+}
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  transition: all 0.3s;
+}
+
+/* Mobile nav */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(28,20,14,0.98);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+.mobile-nav a:hover { color: var(--gold); }
+.mobile-close {
+  position: absolute;
+  top: 1.5rem; right: 2rem;
+  background: none; border: none;
+  color: var(--white);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(77,19,32,0.65) 0%, rgba(28,20,14,0.5) 50%, rgba(201,168,76,0.15) 100%),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80') center/cover no-repeat;
+}
+
+/* Parallax shimmer */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 60%);
+}
+
+/* Decorative lines */
+.hero-frame {
+  position: absolute;
+  inset: 2rem;
+  border: 1px solid rgba(201,168,76,0.2);
+  pointer-events: none;
+}
+.hero-frame::before, .hero-frame::after {
+  content: '';
+  position: absolute;
+  width: 40px; height: 40px;
+  border-color: var(--gold);
+  border-style: solid;
+}
+.hero-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.hero-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s var(--ease-out) forwards;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.08;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s var(--ease-out) forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-sub {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.75);
+  max-width: 500px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s var(--ease-out) forwards;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s var(--ease-out) forwards;
+}
+
+/* Scroll indicator */
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  z-index: 2;
+  animation: fadeIn 1s 1.5s both;
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 2s infinite;
+}
+
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ============================================================
+   SOCIAL PROOF BAR
+============================================================ */
+.proof-bar {
+  background: var(--charcoal);
+  padding: 1.75rem 0;
+  border-top: 1px solid rgba(201,168,76,0.15);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.proof-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.proof-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 3rem;
+  border-right: 1px solid rgba(201,168,76,0.15);
+}
+.proof-item:last-child { border-right: none; }
+
+.proof-number {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.proof-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.4;
+}
+
+/* ============================================================
+   SERVICES SECTION
+============================================================ */
+.services { background: var(--cream); }
+
+.services-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+}
+.services-header .section-subtitle { margin: 1rem auto 0; text-align: center; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5px;
+  background: var(--border);
+}
+
+.service-card {
+  background: var(--cream);
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.45s var(--ease-out);
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--maroon), var(--gold));
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease-out);
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { background: var(--white); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+
+.service-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.5rem;
+  background: var(--gold-pale);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  transition: all 0.4s var(--ease-out);
+}
+.service-card:hover .service-icon {
+  background: var(--maroon);
+  transform: scale(1.1) rotate(5deg);
+}
+
+.service-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 0.75rem;
+}
+
+.service-desc {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--text-light);
+}
+
+.service-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.service-card:hover .service-link { color: var(--maroon); }
+
+/* ============================================================
+   ABOUT / STORY SECTION
+============================================================ */
+.story {
+  background: var(--white);
+  overflow: hidden;
+}
+
+.story-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+.story-visual {
+  position: relative;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.story-img {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=900&q=80') center/cover;
+}
+
+.story-badge {
+  position: absolute;
+  bottom: 3rem;
+  right: -1px;
+  background: var(--maroon);
+  color: var(--white);
+  padding: 1.75rem 2rem;
+  z-index: 2;
+}
+
+.story-badge-num {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--gold-light);
+}
+.story-badge-text {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.story-content {
+  padding: 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.story-body {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: var(--text-mid);
+  margin-top: 1.5rem;
+}
+
+.story-body p { margin-bottom: 1.25rem; }
+.story-body p:last-child { margin-bottom: 0; }
+
+.story-quote {
+  margin: 2rem 0;
+  padding: 1.5rem 2rem;
+  border-left: 3px solid var(--gold);
+  background: var(--gold-pale);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--maroon-deep);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   PORTFOLIO
+============================================================ */
+.portfolio { background: var(--charcoal); }
+
+.portfolio-header {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 3rem;
+}
+.portfolio-header .section-title { color: var(--white); }
+.portfolio-header .section-subtitle { color: rgba(255,255,255,0.55); margin: 1rem auto 0; }
+
+.portfolio-filters {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.4rem;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.3);
+  color: rgba(255,255,255,0.55);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--charcoal);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 280px;
+  gap: 4px;
+}
+
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.portfolio-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.portfolio-item:nth-child(5) { grid-column: span 2; }
+
+.portfolio-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+.portfolio-item:hover .portfolio-img { transform: scale(1.07); }
+
+.portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(77,19,32,0.9) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+}
+.portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+.portfolio-overlay-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+.portfolio-overlay-sub {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+/* Portfolio images via CSS backgrounds */
+.pi-1 { background: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900&q=80') center/cover; }
+.pi-2 { background: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80') center/cover; }
+.pi-3 { background: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80') center/cover; }
+.pi-4 { background: url('https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=600&q=80') center/cover; }
+.pi-5 { background: url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=900&q=80') center/cover; }
+.pi-6 { background: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80') center/cover; }
+
+.portfolio-cta { text-align: center; margin-top: 3rem; }
+
+/* ============================================================
+   WHY CHOOSE US
+============================================================ */
+.why { background: var(--cream); }
+
+.why-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.why-visual {
+  position: relative;
+}
+
+.why-img-main {
+  height: 500px;
+  background: url('https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&q=80') center/cover;
+  box-shadow: 40px 40px 0 var(--gold-pale);
+}
+
+.why-img-accent {
+  position: absolute;
+  width: 200px;
+  height: 160px;
+  bottom: -2rem;
+  right: -2.5rem;
+  background: url('https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=400&q=80') center/cover;
+  border: 6px solid var(--white);
+}
+
+.why-features { margin-top: 2.5rem; }
+
+.why-feature {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.why-feature:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.why-feature-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--gold-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.why-feature-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+  color: var(--charcoal);
+}
+.why-feature-desc {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-light);
+}
+
+/* ============================================================
+   TESTIMONIALS
+============================================================ */
+.testimonials { background: var(--maroon-deep); overflow: hidden; }
+
+.testimonials-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.testimonials-header .section-title { color: var(--white); }
+.testimonials-header .section-subtitle { color: rgba(255,255,255,0.5); margin: 1rem auto 0; }
+
+.testimonials-track-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+.testimonials-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: slide 30s linear infinite;
+}
+.testimonials-track:hover { animation-play-state: paused; }
+
+.testimonial-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 2.5rem;
+  width: 380px;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+.testimonial-card:hover { background: rgba(255,255,255,0.1); }
+
+.testimonial-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 1.25rem;
+}
+.star { color: var(--gold); font-size: 0.9rem; }
+
+.testimonial-text {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gold-pale);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--maroon);
+}
+.testimonial-name {
+  font-weight: 500;
+  color: var(--white);
+  font-size: 0.9375rem;
+}
+.testimonial-role {
+  font-size: 0.75rem;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+}
+
+@keyframes slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   PACKAGES
+============================================================ */
+.packages { background: var(--white); }
+
+.packages-header {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 4rem;
+}
+.packages-header .section-subtitle { margin: 1rem auto 0; }
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+}
+
+.package-card {
+  background: var(--white);
+  padding: 3rem 2.5rem;
+  position: relative;
+  transition: all 0.4s var(--ease-out);
+}
+.package-card.featured {
+  background: var(--maroon);
+}
+.package-card:hover:not(.featured) {
+  background: var(--cream);
+  transform: translateY(-4px);
+}
+
+.package-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--charcoal);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.3rem 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.package-tier {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  margin-bottom: 0.5rem;
+}
+.package-card.featured .package-tier { color: var(--white); }
+
+.package-price {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+.package-price-note {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 2rem;
+}
+.package-card.featured .package-price-note { color: rgba(255,255,255,0.5); }
+
+.package-features { margin-bottom: 2.5rem; }
+.package-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-mid);
+}
+.package-card.featured .package-feature { color: rgba(255,255,255,0.75); }
+.package-feature-check {
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ============================================================
+   CTA BANNER
+============================================================ */
+.cta-banner {
+  position: relative;
+  padding: 100px 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta-banner-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(28,20,14,0.82), rgba(28,20,14,0.82)),
+    url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600&q=80') center/cover;
+}
+
+.cta-banner-content { position: relative; z-index: 2; }
+
+.cta-banner-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.cta-banner-title em { font-style: italic; color: var(--gold-light); }
+
+.cta-banner-sub {
+  font-size: 1.0625rem;
+  color: rgba(255,255,255,0.6);
+  max-width: 480px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+
+.urgency-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold-light);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  margin-bottom: 2rem;
+}
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ============================================================
+   CONTACT SECTION
+============================================================ */
+.contact { background: var(--cream); }
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-info-item {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.contact-info-item:last-child { border-bottom: none; }
+
+.contact-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--gold-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.contact-info-title {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.25rem;
+}
+.contact-info-value {
+  font-size: 1.0625rem;
+  color: var(--charcoal);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+.contact-info-value a { transition: color 0.3s; }
+.contact-info-value a:hover { color: var(--maroon); }
+
+/* Form */
+.contact-form {
+  background: var(--white);
+  padding: 3rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+.form-subtitle { font-size: 0.875rem; color: var(--text-light); margin-bottom: 2rem; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: var(--cream);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-bottom: 2px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--charcoal);
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+  appearance: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold);
+  background: var(--white);
+}
+.form-group textarea { min-height: 100px; resize: vertical; }
+
+.form-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.75rem;
+  background: #25D366;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out);
+  border: none;
+}
+.whatsapp-btn:hover { background: #1aab52; transform: translateY(-2px); }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer {
+  background: var(--charcoal);
+  padding: 5rem 0 0;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.footer-brand .nav-logo { font-size: 2rem; display: block; margin-bottom: 1rem; }
+.footer-brand-desc {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 1.5rem;
+}
+
+.footer-socials { display: flex; gap: 0.75rem; }
+.social-link {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.875rem;
+  transition: all 0.3s;
+}
+.social-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.footer-col-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.footer-links li { margin-bottom: 0.7rem; }
+.footer-links a {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.45);
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--white); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.3);
+}
+.footer-copy a { color: var(--gold); }
+
+/* ============================================================
+   FLOATING ELEMENTS
+============================================================ */
+/* WhatsApp float */
+.wa-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 900;
+  width: 58px;
+  height: 58px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+  text-decoration: none;
+}
+.wa-float:hover {
+  transform: scale(1.12) translateY(-3px);
+  box-shadow: 0 14px 40px rgba(37,211,102,0.5);
+}
+.wa-float::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(37,211,102,0.3);
+  animation: ripple 2s infinite;
+}
+@keyframes ripple {
+  0% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* Exit popup */
+.exit-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.exit-popup-overlay.show { display: flex; }
+
+.exit-popup {
+  background: var(--white);
+  max-width: 520px;
+  width: 90%;
+  position: relative;
+  overflow: hidden;
+  animation: popIn 0.4s var(--ease-out);
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.exit-popup-top {
+  background: var(--maroon);
+  padding: 3rem 2.5rem 2rem;
+  text-align: center;
+}
+.exit-popup-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.exit-popup-sub {
+  font-size: 0.9375rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.exit-popup-body {
+  padding: 2.5rem;
+  text-align: center;
+}
+.exit-popup-offer {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--maroon);
+  margin-bottom: 0.5rem;
+}
+.exit-popup-note { font-size: 0.875rem; color: var(--text-light); margin-bottom: 2rem; }
+
+.exit-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: var(--white);
+  width: 32px; height: 32px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+.exit-close:hover { background: rgba(255,255,255,0.3); }
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .story-inner { grid-template-columns: 1fr; }
+  .story-visual { min-height: 380px; }
+  .story-content { padding: 3rem 2rem; }
+  .why-inner { grid-template-columns: 1fr; }
+  .why-visual { display: none; }
+  .packages-grid { grid-template-columns: 1fr; background: none; gap: 1rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .section-pad { padding: 64px 0; }
+  .container { padding: 0 1.25rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+
+  .hero-frame { inset: 1rem; }
+
+  .proof-item {
+    padding: 0.75rem 1.5rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    width: 50%;
+    justify-content: center;
+  }
+  .proof-item:nth-child(odd) { border-right: 1px solid rgba(201,168,76,0.15); }
+  .proof-item:nth-last-child(-n+2) { border-bottom: none; }
+
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .portfolio-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 180px;
+  }
+  .portfolio-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .portfolio-item:nth-child(5) { grid-column: span 2; }
+
+  .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form { padding: 2rem; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+  .portfolio-item:nth-child(1), .portfolio-item:nth-child(5) { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Shree <span>Events</span></a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="nav-cta">Get Free Quote</a>
+      </div>
+      <div class="nav-hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <button class="mobile-close" id="mobile-close">✕</button>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#portfolio" onclick="closeMobileNav()">Portfolio</a>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#packages" onclick="closeMobileNav()">Packages</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  <a href="#contact" class="btn btn-primary" onclick="closeMobileNav()">Get Free Quote</a>
+</div>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-frame"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">India's Premium Event Studio</div>
+      <h1 class="hero-title">
+        Turning Your Moments Into<br>
+        <em>Unforgettable</em> Experiences
+      </h1>
+      <p class="hero-sub">
+        From intimate wedding ceremonies to grand corporate galas — we craft every detail with elegance, passion, and an eye for the extraordinary.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary btn-arrow">Get Free Quote</a>
+        <a href="#portfolio" class="btn btn-outline">View Our Work</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOCIAL PROOF BAR
+============================================================ -->
+<section class="proof-bar">
+  <div class="container">
+    <div class="proof-bar-inner">
+      <div class="proof-item">
+        <div>
+          <div class="proof-number">12+</div>
+          <div class="proof-label">Years of<br>Excellence</div>
+        </div>
+      </div>
+      <div class="proof-item">
+        <div>
+          <div class="proof-number">850+</div>
+          <div class="proof-label">Events<br>Curated</div>
+        </div>
+      </div>
+      <div class="proof-item">
+        <div>
+          <div class="proof-number">98%</div>
+          <div class="proof-label">Client<br>Satisfaction</div>
+        </div>
+      </div>
+      <div class="proof-item">
+        <div>
+          <div class="proof-number">25+</div>
+          <div class="proof-label">Cities<br>Served</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+============================================================ -->
+<section class="services section-pad" id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2 class="section-title">Every Occasion, <em>Perfectly Orchestrated</em></h2>
+      <div class="ornament"><div class="ornament-diamond"></div></div>
+      <p class="section-subtitle">From the first consultation to the final farewell, we handle every thread of your celebration with expertise and heart.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">💍</div>
+        <div class="service-name">Wedding Planning</div>
+        <p class="service-desc">A wedding is a poem — we help you write every verse. From mehendi mornings to grand vidaai, every moment is a masterpiece.</p>
+        <span class="service-link">Explore →</span>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">🏆</div>
+        <div class="service-name">Corporate Events</div>
+        <p class="service-desc">Conferences, product launches, award nights — we elevate your brand's story with precision logistics and premium production.</p>
+        <span class="service-link">Explore →</span>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">🎂</div>
+        <div class="service-name">Birthday & Parties</div>
+        <p class="service-desc">Be it a first birthday wonder or a milestone anniversary — we design celebrations that stay in hearts for years.</p>
+        <span class="service-link">Explore →</span>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Décor & Styling</div>
+        <p class="service-desc">Floral installations, mandap design, themed stages, lighting artistry — we transform any space into a visual dream.</p>
+        <span class="service-link">Explore →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT / STORY
+============================================================ -->
+<section class="story" id="about">
+  <div class="story-inner">
+    <div class="story-visual">
+      <div class="story-img"></div>
+      <div class="story-badge">
+        <div class="story-badge-num">12</div>
+        <div class="story-badge-text">Years of<br>Crafting Joy</div>
+      </div>
+    </div>
+    <div class="story-content">
+      <span class="eyebrow">Our Story</span>
+      <h2 class="section-title">Born From a <em>Belief</em> in Beautiful Moments</h2>
+      <div class="ornament"><div class="ornament-diamond"></div></div>
+      <div class="story-body">
+        <p>Shree Events was founded with a single conviction: every family deserves to celebrate life's milestones with the grandeur and grace they truly deserve — regardless of scale or budget.</p>
+        <div class="story-quote">
+          "We don't just plan events. We protect memories. Every garland placed, every light lit — it's a piece of someone's forever."
+          <br><br>— <strong>Rajesh Sharma</strong>, Founder & Creative Director
+        </div>
+        <p>What began as a small boutique wedding studio in 2012 has grown into one of India's most trusted full-service event management houses — having curated 850+ celebrations across 25 cities, from intimate 50-person gatherings to 5000-guest royal weddings.</p>
+      </div>
+      <div style="margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="#contact" class="btn btn-primary btn-arrow">Start Planning</a>
+        <a href="#portfolio" class="btn btn-outline-dark btn-arrow">See Our Work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PORTFOLIO
+============================================================ -->
+<section class="portfolio section-pad" id="portfolio">
+  <div class="container">
+    <div class="portfolio-header reveal">
+      <span class="eyebrow" style="color: rgba(201,168,76,0.8);">Our Gallery</span>
+      <h2 class="section-title">Celebrations We've <em>Brought to Life</em></h2>
+      <div class="ornament"><div class="ornament-diamond"></div></div>
+      <p class="section-subtitle">Every image tells a story of trust, love, and meticulous craftsmanship.</p>
+    </div>
+
+    <div class="portfolio-filters reveal">
+      <button class="filter-btn active">All Events</button>
+      <button class="filter-btn">Weddings</button>
+      <button class="filter-btn">Corporate</button>
+      <button class="filter-btn">Birthdays</button>
+      <button class="filter-btn">Décor</button>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-item pi-1">
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-title">The Kapoor Grand Wedding</div>
+          <div class="portfolio-overlay-sub">Wedding · Mumbai · 800 Guests</div>
+        </div>
+      </div>
+      <div class="portfolio-item pi-2">
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-title">TechVision Summit 2024</div>
+          <div class="portfolio-overlay-sub">Corporate · Bangalore</div>
+        </div>
+      </div>
+      <div class="portfolio-item pi-3">
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-title">Priya's Royal Birthday</div>
+          <div class="portfolio-overlay-sub">Birthday · Delhi</div>
+        </div>
+      </div>
+      <div class="portfolio-item pi-4">
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-title">The Mehta Wedding Weekend</div>
+          <div class="portfolio-overlay-sub">Wedding · Udaipur</div>
+        </div>
+      </div>
+      <div class="portfolio-item pi-5">
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-title">Lotus Terrace Engagement</div>
+          <div class="portfolio-overlay-sub">Engagement · Jaipur</div>
+        </div>
+      </div>
+      <div class="portfolio-item pi-6">
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-title">Agarwal Anniversary Gala</div>
+          <div class="portfolio-overlay-sub">Anniversary · Ahmedabad</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-cta reveal" style="margin-top: 3rem;">
+      <a href="#contact" class="btn btn-outline" style="color: var(--gold); border-color: var(--gold); background: transparent; font-size: 0.8125rem;">
+        View Full Gallery →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+============================================================ -->
+<section class="why section-pad">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-content">
+        <span class="eyebrow reveal">Why Shree Events</span>
+        <h2 class="section-title reveal">The Promise Behind <em>Every Event</em></h2>
+        <div class="ornament reveal"><div class="ornament-diamond"></div></div>
+        <p class="section-subtitle reveal">We've earned the trust of hundreds of families not by chance, but by relentlessly putting your experience above everything else.</p>
+
+        <div class="why-features">
+          <div class="why-feature reveal">
+            <div class="why-feature-icon">🎯</div>
+            <div>
+              <div class="why-feature-title">End-to-End Management</div>
+              <p class="why-feature-desc">From venue scouting and vendor negotiation to day-of coordination — you relax while we orchestrate every detail.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal reveal-delay-1">
+            <div class="why-feature-icon">🎨</div>
+            <div>
+              <div class="why-feature-title">Fully Customized Themes</div>
+              <p class="why-feature-desc">No cookie-cutter celebrations. Every event is conceptualized from scratch, reflecting your unique vision and personality.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal reveal-delay-2">
+            <div class="why-feature-icon">💰</div>
+            <div>
+              <div class="why-feature-title">Budget-Flexible Excellence</div>
+              <p class="why-feature-desc">Luxury doesn't always mean expensive. We stretch every rupee to create maximum impact and beauty.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal reveal-delay-3">
+            <div class="why-feature-icon">👥</div>
+            <div>
+              <div class="why-feature-title">Experienced, Dedicated Team</div>
+              <p class="why-feature-desc">Our 40+ member team brings decades of collective expertise, creativity, and genuine passion to every celebration.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual reveal">
+        <div class="why-img-main"></div>
+        <div class="why-img-accent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section class="testimonials section-pad">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <span class="eyebrow">Voices of Love</span>
+      <h2 class="section-title">What Our Clients <em>Say</em></h2>
+      <div class="ornament"><div class="ornament-diamond"></div></div>
+      <p class="section-subtitle">Real stories from families whose moments became forever memories.</p>
+    </div>
+  </div>
+
+  <div class="testimonials-track-wrapper">
+    <div class="testimonials-track">
+      <!-- Original set -->
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"We handed Shree Events our dream on a piece of paper, and they handed it back to us as reality. Every single detail of our wedding was more beautiful than we could have imagined."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Ananya & Vikram Malhotra</div>
+            <div class="testimonial-role">Wedding · Delhi · Feb 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"Our annual conference was transformed into a world-class experience. 600 delegates, zero hiccups. Shree Events's team is the gold standard in corporate event execution."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Rajan Mehta, CEO</div>
+            <div class="testimonial-role">InnovateTech India · Corporate Event</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"My daughter's first birthday was nothing short of magical. The décor, the theme, the little details — I was in tears of joy. Thank you, Shree Events. You're family now."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">P</div>
+          <div>
+            <div class="testimonial-name">Priyanka Sharma</div>
+            <div class="testimonial-role">Birthday Event · Mumbai · 2023</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"Our destination wedding in Udaipur was a logistical puzzle — 400 guests, 5 days, multiple events. Shree Events made it feel effortless. Absolutely phenomenal service."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">S</div>
+          <div>
+            <div class="testimonial-name">Sunita & Arjun Patel</div>
+            <div class="testimonial-role">Destination Wedding · Udaipur</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">"From the mood board meeting to the moment the last guest left — communication was flawless. They understood our vision better than we did. Highly, highly recommend!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">K</div>
+          <div>
+            <div class="testimonial-name">Kavya & Rohan Gupta</div>
+            <div class="testimonial-role">Wedding · Bangalore · Jan 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Duplicate for infinite scroll -->
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testimonial-text">"We handed Shree Events our dream on a piece of paper, and they handed it back to us as reality. Every single detail of our wedding was more beautiful than we could have imagined."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div><div class="testimonial-name">Ananya & Vikram Malhotra</div><div class="testimonial-role">Wedding · Delhi · Feb 2024</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testimonial-text">"Our annual conference was transformed into a world-class experience. 600 delegates, zero hiccups. Shree Events's team is the gold standard in corporate event execution."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div><div class="testimonial-name">Rajan Mehta, CEO</div><div class="testimonial-role">InnovateTech India · Corporate Event</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testimonial-text">"My daughter's first birthday was nothing short of magical. The décor, the theme, the little details — I was in tears of joy. Thank you, Shree Events. You're family now."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">P</div>
+          <div><div class="testimonial-name">Priyanka Sharma</div><div class="testimonial-role">Birthday Event · Mumbai · 2023</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testimonial-text">"Our destination wedding in Udaipur was a logistical puzzle — 400 guests, 5 days, multiple events. Shree Events made it feel effortless. Absolutely phenomenal service."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">S</div>
+          <div><div class="testimonial-name">Sunita & Arjun Patel</div><div class="testimonial-role">Destination Wedding · Udaipur</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testimonial-text">"From the mood board meeting to the moment the last guest left — communication was flawless. They understood our vision better than we did. Highly, highly recommend!"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">K</div>
+          <div><div class="testimonial-name">Kavya & Rohan Gupta</div><div class="testimonial-role">Wedding · Bangalore · Jan 2024</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PACKAGES
+============================================================ -->
+<section class="packages section-pad" id="packages">
+  <div class="container">
+    <div class="packages-header reveal">
+      <span class="eyebrow">Our Packages</span>
+      <h2 class="section-title">Crafted for Every <em>Dream & Budget</em></h2>
+      <div class="ornament"><div class="ornament-diamond"></div></div>
+      <p class="section-subtitle">Transparent, flexible pricing — because your celebration deserves clarity as much as beauty.</p>
+    </div>
+
+    <div class="packages-grid">
+      <div class="package-card reveal">
+        <div class="package-badge">Essential</div>
+        <div class="package-tier">Classic</div>
+        <div class="package-price">₹1.5L+</div>
+        <div class="package-price-note">Starting price · varies by event size</div>
+        <div class="package-features">
+          <div class="package-feature"><span class="package-feature-check">✦</span> Event consultation & planning</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Venue coordination</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Basic décor & floral setup</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Catering coordination</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> 1 dedicated event coordinator</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Day-of management</div>
+        </div>
+        <a href="#contact" class="btn btn-outline-dark btn-arrow">Book Classic</a>
+      </div>
+
+      <div class="package-card featured reveal reveal-delay-1">
+        <div class="package-badge" style="background: var(--gold-light);">Most Popular</div>
+        <div class="package-tier" style="color: var(--white);">Signature</div>
+        <div class="package-price">₹4L+</div>
+        <div class="package-price-note">Starting price · fully customizable</div>
+        <div class="package-features">
+          <div class="package-feature"><span class="package-feature-check">✦</span> Everything in Classic</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Custom theme design</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Premium floral & lighting</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Photography coordination</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Entertainment arrangements</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Dedicated team of 3</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Post-event support</div>
+        </div>
+        <a href="#contact" class="btn btn-primary btn-arrow" style="width: 100%; justify-content: center;">Book Signature</a>
+      </div>
+
+      <div class="package-card reveal reveal-delay-2">
+        <div class="package-badge">Prestige</div>
+        <div class="package-tier">Royal</div>
+        <div class="package-price">₹12L+</div>
+        <div class="package-price-note">Starting price · no limits on grandeur</div>
+        <div class="package-features">
+          <div class="package-feature"><span class="package-feature-check">✦</span> Everything in Signature</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Destination event capability</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Luxury vendor network</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Multi-day event management</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Celebrity artist booking</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> 24/7 dedicated manager</div>
+          <div class="package-feature"><span class="package-feature-check">✦</span> Guest hospitality suite</div>
+        </div>
+        <a href="#contact" class="btn btn-outline-dark btn-arrow">Book Royal</a>
+      </div>
+    </div>
+
+    <p style="text-align: center; margin-top: 2rem; font-size: 0.875rem; color: var(--text-light);">
+      ✦ Custom packages available for all budgets · <a href="#contact" style="color: var(--gold);">Speak to our team</a>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA BANNER
+============================================================ -->
+<section class="cta-banner">
+  <div class="cta-banner-bg"></div>
+  <div class="container">
+    <div class="cta-banner-content reveal">
+      <div class="urgency-tag">
+        <span class="pulse-dot"></span>
+        Limited Bookings for Wedding Season 2025
+      </div>
+      <h2 class="cta-banner-title">
+        Let's Plan Your<br>
+        <em>Dream Celebration</em>
+      </h2>
+      <p class="cta-banner-sub">
+        Don't let your perfect day be an afterthought. Secure your date with Shree Events and begin the journey toward something extraordinary.
+      </p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn btn-primary btn-arrow">Get Free Consultation</a>
+        <a href="https://wa.me/919876543210" target="_blank" class="whatsapp-btn">
+          <span>💬</span> WhatsApp Us Now
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section class="contact section-pad" id="contact">
+  <div class="container">
+    <div style="text-align: center; max-width: 560px; margin: 0 auto 4rem;">
+      <span class="eyebrow reveal">Get In Touch</span>
+      <h2 class="section-title reveal">Begin Your <em>Story</em> With Us</h2>
+      <div class="ornament reveal"><div class="ornament-diamond"></div></div>
+    </div>
+
+    <div class="contact-inner">
+      <div class="contact-info reveal">
+        <div class="contact-info-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-info-title">Call Us</div>
+            <div class="contact-info-value"><a href="tel:+919876543210">+91 98765 43210</a></div>
+            <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.25rem;">Mon – Sun · 9 AM to 9 PM</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <div class="contact-info-title">WhatsApp</div>
+            <div class="contact-info-value"><a href="https://wa.me/919876543210" target="_blank">Chat with us instantly</a></div>
+            <div style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.25rem;">Fastest response guaranteed</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-info-title">Email</div>
+            <div class="contact-info-value"><a href="mailto:hello@shreeevents.in">hello@shreeevents.in</a></div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-info-title">Visit Us</div>
+            <div class="contact-info-value" style="font-size: 1rem; font-family: var(--font-body);">
+              402, Ganpati Plaza, MG Road<br>
+              Jaipur, Rajasthan – 302001
+            </div>
+          </div>
+        </div>
+
+        <!-- Map placeholder -->
+        <div style="margin-top: 1rem; height: 180px; background: var(--gold-pale); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);">
+          <div style="text-align: center; color: var(--text-light);">
+            <div style="font-size: 2rem;">🗺️</div>
+            <div style="font-size: 0.8rem; margin-top: 0.5rem;">Google Maps</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal reveal-delay-2">
+        <div class="form-title">Request Free Quote</div>
+        <div class="form-subtitle">We'll get back to you within 2 hours.</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Priya Sharma">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="hello@example.com">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Event Type</label>
+            <select>
+              <option value="">Select event type</option>
+              <option>Wedding Ceremony</option>
+              <option>Corporate Event</option>
+              <option>Birthday Party</option>
+              <option>Anniversary</option>
+              <option>Engagement</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Guest Count (Approx.)</label>
+          <select>
+            <option>Under 50 guests</option>
+            <option>50 – 150 guests</option>
+            <option>150 – 300 guests</option>
+            <option>300 – 500 guests</option>
+            <option>500+ guests</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Tell Us About Your Vision</label>
+          <textarea placeholder="Share any ideas, themes, or special requirements..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-arrow" style="flex: 1; justify-content: center;" onclick="handleSubmit(event)">Send My Request</button>
+          <a href="https://wa.me/919876543210?text=Hi%20Shree%20Events!%20I'd%20like%20to%20discuss%20my%20event." target="_blank" class="whatsapp-btn">
+            💬 WhatsApp
+          </a>
+        </div>
+        <p style="font-size: 0.75rem; color: var(--text-light); margin-top: 1rem; text-align: center;">
+          🔒 Your details are 100% private and never shared.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo">Shree <span>Events</span></span>
+        <p class="footer-brand-desc">
+          India's premium event management studio, crafting unforgettable celebrations for over 12 years. Every event is a masterpiece. Every client is family.
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" title="Instagram">📷</a>
+          <a href="#" class="social-link" title="Facebook">📘</a>
+          <a href="#" class="social-link" title="YouTube">▶️</a>
+          <a href="#" class="social-link" title="WhatsApp">💬</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Wedding Planning</a></li>
+          <li><a href="#services">Corporate Events</a></li>
+          <li><a href="#services">Birthday Parties</a></li>
+          <li><a href="#services">Décor & Styling</a></li>
+          <li><a href="#services">Destination Events</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#portfolio">Gallery</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact">Get Quote</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><a href="mailto:hello@shreeevents.in">hello@shreeevents.in</a></li>
+          <li style="color: rgba(255,255,255,0.35); font-size: 0.875rem; line-height: 1.6;">
+            402, Ganpati Plaza<br>MG Road, Jaipur 302001
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        © 2025 <a href="#">Shree Events</a>. All rights reserved. Crafted with ♡ in India.
+      </div>
+      <div class="footer-copy">
+        <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     FLOATING WHATSAPP
+============================================================ -->
+<a href="https://wa.me/919876543210?text=Hi%20Shree%20Events!%20I%20want%20to%20inquire%20about%20an%20event." class="wa-float" target="_blank" title="Chat on WhatsApp">
+  💬
+</a>
+
+<!-- ============================================================
+     EXIT INTENT POPUP
+============================================================ -->
+<div class="exit-popup-overlay" id="exitPopup">
+  <div class="exit-popup">
+    <button class="exit-close" onclick="closePopup()">✕</button>
+    <div class="exit-popup-top">
+      <div style="font-size: 2rem; margin-bottom: 0.75rem;">🎁</div>
+      <div class="exit-popup-title">Wait — A Gift For You!</div>
+      <div class="exit-popup-sub">Before you go, claim your exclusive offer</div>
+    </div>
+    <div class="exit-popup-body">
+      <div class="exit-popup-offer">FREE Consultation Worth ₹5,000</div>
+      <p class="exit-popup-note">Book a free 60-minute planning session with our expert event designers — no obligations, just inspiration.</p>
+      <a href="#contact" class="btn btn-primary btn-arrow" style="width: 100%; justify-content: center;" onclick="closePopup()">
+        Claim Free Consultation
+      </a>
+      <p style="font-size: 0.75rem; color: var(--text-light); margin-top: 1rem;">
+        Limited to 5 slots per week · Valid this month only
+      </p>
+      <button onclick="closePopup()" style="background: none; border: none; color: var(--text-light); font-size: 0.8125rem; cursor: pointer; margin-top: 0.5rem; text-decoration: underline;">
+        No thanks, I'll plan without help
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCHEMA MARKUP
+============================================================ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Shree Events",
+  "description": "Premium event management company specializing in weddings, corporate events, birthdays and private parties across India.",
+  "url": "https://shreeevents.in",
+  "telephone": "+919876543210",
+  "email": "hello@shreeevents.in",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "402, Ganpati Plaza, MG Road",
+    "addressLocality": "Jaipur",
+    "addressRegion": "Rajasthan",
+    "postalCode": "302001",
+    "addressCountry": "IN"
+  },
+  "priceRange": "₹₹₹",
+  "openingHours": "Mo-Su 09:00-21:00",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "384"
+  }
+}
+</script>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Mobile nav
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobile-nav').classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+document.getElementById('mobile-close').addEventListener('click', closeMobileNav);
+function closeMobileNav() {
+  document.getElementById('mobile-nav').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Portfolio filter buttons (visual only)
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Exit intent popup
+let popupShown = false;
+document.addEventListener('mouseleave', (e) => {
+  if (e.clientY < 5 && !popupShown) {
+    popupShown = true;
+    document.getElementById('exitPopup').classList.add('show');
+  }
+});
+// Also show after 30s
+setTimeout(() => {
+  if (!popupShown) {
+    popupShown = true;
+    document.getElementById('exitPopup').classList.add('show');
+  }
+}, 30000);
+
+function closePopup() {
+  document.getElementById('exitPopup').classList.remove('show');
+}
+document.getElementById('exitPopup').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('exitPopup')) closePopup();
+});
+
+// Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target;
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✓ Request Sent!';
+    btn.style.background = '#27ae60';
+    setTimeout(() => {
+      btn.textContent = 'Send My Request →';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 3000);
+  }, 1500);
+}
+
+// Smooth anchor scrolling (for all internal links)
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
